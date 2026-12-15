@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Helpdesk - C03_DOM</title>
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <main>
+            <h1>Helpdesk</h1>
+
+            <section aria-labelledby="form-heading">
+                <h2 id="form-heading">Nowe zgłoszenie</h2>
+                <form id="ticket-form">
+                    <div>
+                        <label for="ticket title">Tytuł zgłoszenia (3-80 znaków): </label>
+                        <input
+                            type="text"
+                            id="ticket-title"
+                            name="title"
+                            required
+                            minlength="3"
+                            maxlength="80"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="ticket-priority">Priorytet: </label>
+                        <select id="ticket-priority" name="priority">
+                            <option value="low">Low</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
+
+            <p id="status-message" role="status" aria-live="polite"></p>
+
+            <section aria-labelledby="list-heading">
+                <h2 id="list-heading">Lista zgłoszeń</h2>
+
+                <div>
+                    <label for="status-filter">Filtruj według statusu: </label>
+                    <select id="status-filter" name="filter">
+                        <option value="all" selected>Wszystkie (all)</option>
+                        <option value="new">Nowe (new)</option>
+                        <option value="done">Zakończone (done)</option>
+                    </select>
+                </div>
+                <p id="ticket-counter">Widoczne: 0 / Wszystkie : 0</p>
+                <p id="empty-message" hidden>Brak zgłoszeń spełniających kryteria.</p>
+
+                <ul id="ticket-list"></ul>
+            </section>
+        </main>
+    </body>
+</html>
