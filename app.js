@@ -79,8 +79,17 @@ function changeStatus(ticketsArray, id, newStatus) {
 function createTicketRow(ticket) {
     const li = document.createElement('li');
 
-    const span = document.createElement('span');
-    span.textContent = '[' + ticket.user + '] ' + ticket.title + ' (' + ticket.priority + ') ';
+    const userSpan = document.createElement('span');
+    userSpan.className = 'ticket-user';
+    userSpan.textContent = ticket.user;
+
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'ticket-title';
+    titleSpan.textContent = ticket.title;
+
+    const prioritySpan = document.createElement('span');
+    prioritySpan.className = 'ticket-priority';
+    prioritySpan.textContent = ticket.priority;
 
     const select = document.createElement('select');
     select.setAttribute('aria-label', 'Zmień status dla ' + ticket.title);
@@ -107,7 +116,7 @@ function createTicketRow(ticket) {
         }
     });
 
-    li.append(span, select);
+    li.append(userSpan, titleSpan, prioritySpan, select);
     return li;
 }
 
