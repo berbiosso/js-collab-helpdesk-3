@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pl">
     <head>
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Helpdesk - C03_DOM</title>
         <script src="app.js" defer></script>
@@ -8,25 +9,37 @@
     </head>
     <body>
         <main>
-            <h1>Helpdesk</h1>
+            <header>
+                <h1>Helpdesk</h1>
+                <p>Zarządzanie zgłoszeniami w pamięci przeglądarki</p>
+            </header>
 
-            <section aria-labelledby="form-heading">
+            <section class="card" aria-labelledby="form-heading">
                 <h2 id="form-heading">Nowe zgłoszenie</h2>
                 <form id="ticket-form">
-                    <div>
-                        <label for="ticket title">Tytuł zgłoszenia (3-80 znaków): </label>
+                    <div class="field-group">
+                        <label for="ticket-user">Użytkownik: </label>
                         <input
                             type="text"
-                            id="ticket-title"
-                            name="title"
-                            required
-                            minlength="3"
-                            maxlength="80"
+                            id="ticket-user"
+                            name="user"
+                            placeholder="Np. Jan Kowalski"
                             autocomplete="off"
                         >
                     </div>
 
-                    <div>
+                    <div class="field-group">
+                        <label for="ticket-title">Tytuł zgłoszenia (3-80 znaków): </label>
+                        <input
+                            type="text"
+                            id="ticket-title"
+                            name="title"
+                            placeholder="Np. Problem z komputerem..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="field-group">
                         <label for="ticket-priority">Priorytet: </label>
                         <select id="ticket-priority" name="priority">
                             <option value="low">Low</option>
@@ -34,24 +47,30 @@
                             <option value="high">High</option>
                         </select>
                     </div>
+
                     <button type="submit">Dodaj zgłoszenie</button>
                 </form>
             </section>
 
             <p id="status-message" role="status" aria-live="polite"></p>
 
-            <section aria-labelledby="list-heading">
-                <h2 id="list-heading">Lista zgłoszeń</h2>
+            <section class="card" aria-labelledby="list-heading">
+                <div class="toolbar">
+                    <h2 id="list-heading">Lista zgłoszeń</h2>
 
-                <div>
-                    <label for="status-filter">Filtruj według statusu: </label>
-                    <select id="status-filter" name="filter">
-                        <option value="all" selected>Wszystkie (all)</option>
-                        <option value="new">Nowe (new)</option>
-                        <option value="done">Zakończone (done)</option>
-                    </select>
+                    <div class="filter-box">
+                        <label for="status-filter">Filtruj według statusu: </label>
+                        <select id="status-filter" name="filter">
+                            <option value="all" selected>Wszystkie (all)</option>
+                            <option value="new">Nowe (new)</option>
+                            <option value="doing">W trakcie (doing)</option>
+                            <option value="done">Zakończone (done)</option>
+                        </select>
+                    </div>
+
+                    <p id="ticket-counter">Widoczne: 0 / Wszystkie: 0</p>
                 </div>
-                <p id="ticket-counter">Widoczne: 0 / Wszystkie : 0</p>
+
                 <p id="empty-message" hidden>Brak zgłoszeń spełniających kryteria.</p>
 
                 <ul id="ticket-list"></ul>

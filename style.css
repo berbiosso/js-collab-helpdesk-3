@@ -24,7 +24,7 @@ body {
 }
 
 main {
-  max-width: 760px;
+  max-width: 820px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -63,7 +63,7 @@ h2 {
 /* Formularz */
 #ticket-form {
   display: grid;
-  grid-template-columns: 1fr 160px auto;
+  grid-template-columns: 180px 1fr 130px auto;
   gap: 0.75rem;
   align-items: end;
 }
@@ -196,6 +196,7 @@ button[type="submit"]:active {
 
 #ticket-list li select,
 #ticket-list li button {
+  width: auto;
   padding: 0.35rem 0.65rem;
   font-size: 0.85rem;
   border-radius: 5px;
@@ -212,9 +213,8 @@ button[type="submit"]:active {
 }
 
 /* Responsywność na mniejsze ekrany */
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   #ticket-form {
     grid-template-columns: 1fr;
   }
 }
-

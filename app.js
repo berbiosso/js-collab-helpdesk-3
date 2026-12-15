@@ -1,4 +1,5 @@
 const form = document.querySelector('#ticket-form');
+const userInput = document.querySelector('#ticket-user');
 const titleInput = document.querySelector('#ticket-title');
 const filterSelect = document.querySelector('#status-filter');
 const counter = document.querySelector('#ticket-counter');
@@ -9,9 +10,14 @@ const statusMsg = document.querySelector('#status-message');
 let tickets = [];
 let nextId = 1;
 
-function addTicket(ticketsArray, title, priority) {
+function addTicket(ticketsArray, user, title, priority) {
     if (ticketsArray.length >= 1000) {
         throw new Error('Za dużo zgłoszeń (max 1000)');
+    }
+
+    const cleanUser = user.trim();
+    if (cleanUser.length < 2 || cleanUser.length > 50) {
+        throw new Error('Podaj nazwę użytkownika (od 2 do 50 znaków)');
     }
 
     const cleanTitle = title.trim();
@@ -28,6 +34,7 @@ function addTicket(ticketsArray, title, priority) {
 
     const newTicket = {
         id: id,
+        user: cleanUser,
         title: cleanTitle,
         status: 'new',
         priority: priority
@@ -52,6 +59,7 @@ function changeStatus(ticketsArray, id, newStatus) {
             found = true;
             result.push({
                 id: t.id,
+                user: t.user,
                 title: t.title,
                 status: newStatus,
                 priority: t.priority
@@ -72,7 +80,7 @@ function createTicketRow(ticket) {
     const li = document.createElement('li');
 
     const span = document.createElement('span');
-    span.textContent = ticket.title + ' (' + ticket.priority + ') ';
+    span.textContent = '[' + ticket.user + '] ' + ticket.title + ' (' + ticket.priority + ') ';
 
     const select = document.createElement('select');
     select.setAttribute('aria-label', 'Zmień status dla ' + ticket.title);
@@ -113,7 +121,7 @@ function render() {
         }
     }
 
-    counter.textContent = 'Widoczne: ' + visible.length + ' /Wszystkie : ' + tickets.length;
+    counter.textContent = 'Widoczne: ' + visible.length + ' / Wszystkie: ' + tickets.length;
 
     if (visible.length === 0) {
         emptyMsg.hidden = false;
@@ -133,18 +141,24 @@ form.addEventListener('submit', function (event) {
     event.preventDefault();
 
     const data = new FormData(form);
+    const user = String(data.get('user') || '');
     const title = String(data.get('title') || '');
     const priority = String(data.get('priority') || 'normal');
 
     try {
-        tickets = addTicket(tickets, title, priority);
+        tickets = addTicket(tickets, user, title, priority);
         render();
+        userInput.value = '';
         titleInput.value = '';
-        titleInput.focus();
+        userInput.focus();
         statusMsg.textContent = 'Dodano zgłoszenie';
     } catch (error) {
         statusMsg.textContent = error.message;
-        titleInput.focus();
+        if (user.trim().length < 2) {
+            userInput.focus();
+        } else {
+            titleInput.focus();
+        }
     }
 });
 
