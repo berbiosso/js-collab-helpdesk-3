@@ -1,6 +1,5 @@
 const form = document.querySelector('#ticket-form');
 const titleInput = document.querySelector('#ticket-title');
-const prioritySelect = document.querySelector('#ticket-priority');
 const filterSelect = document.querySelector('#status-filter');
 const counter = document.querySelector('#ticket-counter');
 const emptyMsg = document.querySelector('#empty-message');
@@ -114,7 +113,7 @@ function render() {
         }
     }
 
-    counter.textContent = 'Widoczne: ' + visible.length + ' / Wszystkie : ' + tickets.length;
+    counter.textContent = 'Widoczne: ' + visible.length + ' /Wszystkie : ' + tickets.length;
 
     if (visible.length === 0) {
         emptyMsg.hidden = false;
