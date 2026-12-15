@@ -2,7 +2,8 @@ const form = document.querySelector('#ticket-form');
 const userInput = document.querySelector('#ticket-user');
 const titleInput = document.querySelector('#ticket-title');
 const filterSelect = document.querySelector('#status-filter');
-const counter = document.querySelector('#ticket-counter');
+const visibleCountEl = document.querySelector('#visible-count');
+const totalCountEl = document.querySelector('#total-count');
 const emptyMsg = document.querySelector('#empty-message');
 const list = document.querySelector('#ticket-list');
 const statusMsg = document.querySelector('#status-message');
@@ -130,7 +131,8 @@ function render() {
         }
     }
 
-    counter.textContent = 'Widoczne: ' + visible.length + ' / Wszystkie: ' + tickets.length;
+    visibleCountEl.textContent = visible.length;
+    totalCountEl.textContent = tickets.length;
 
     if (visible.length === 0) {
         emptyMsg.hidden = false;

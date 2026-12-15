@@ -155,14 +155,30 @@ button[type="submit"]:active {
   padding: 0.45rem 0.75rem;
 }
 
+/* Licznik jako dwie osobne ramki obok siebie */
 #ticket-counter {
-  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.counter-badge {
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-muted);
-  background: #f8fafc;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid #e2e8f0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+.counter-visible {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.counter-total {
+  color: #334155;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
 }
 
 /* Lista zgłoszeń w układzie tabelarycznym */
@@ -204,7 +220,6 @@ button[type="submit"]:active {
 }
 
 /* Kolumna 2: Tytuł zgłoszenia */
-/* Kolumna 2: Tytuł zgłoszenia */
 .ticket-title {
   font-size: 0.9rem;
   font-weight: 600;
@@ -215,7 +230,6 @@ button[type="submit"]:active {
   border-radius: 6px;
   word-break: break-word;
 }
-
 
 /* Kolumna 3: Priorytet */
 .ticket-priority {
@@ -251,10 +265,5 @@ button[type="submit"]:active {
   #ticket-form,
   #ticket-list li {
     grid-template-columns: 1fr;
-  }
-
-  .ticket-title {
-    padding-left: 0;
-    border-left: none;
   }
 }
